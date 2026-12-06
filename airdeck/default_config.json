@@ -1,0 +1,120 @@
+{
+  "camera": {
+    "device_index": 0,
+    "backend": "dshow",
+    "width": 640,
+    "height": 480,
+    "fps": 30,
+    "mirror": true,
+    "use_mjpg": true,
+    "low_light_luma_threshold": 24.0
+  },
+  "tracker": {
+    "backend": "mediapipe_cpu",
+    "max_num_hands": 2,
+    "model_complexity": 0,
+    "min_detection_confidence": 0.6,
+    "min_tracking_confidence": 0.5,
+    "frame_budget_ms": 36.0,
+    "adaptive_skip": true
+  },
+  "filters": {
+    "min_cutoff": 1.0,
+    "beta": 0.055,
+    "d_cutoff": 1.0,
+    "depth_kalman_process_noise": 0.004,
+    "depth_kalman_measurement_noise": 0.04,
+    "enable_prediction": true
+  },
+  "hand_state": {
+    "dominant_hand": "right",
+    "dropout_hold_ms": 200.0,
+    "pinch_close_threshold": 0.24,
+    "pinch_release_threshold": 0.36,
+    "pinch_debounce_frames": 2,
+    "two_hand_sync_window_ms": 150.0,
+    "crossing_match_max_dist": 0.35
+  },
+  "gesture": {
+    "gain": 1.0,
+    "precision_gain": 0.15,
+    "dead_zone": 0.0025,
+    "dwell_enabled": false,
+    "dwell_time_ms": 650.0,
+    "dwell_radius": 0.022,
+    "swipe_velocity_threshold": 1.65,
+    "swipe_cooldown_ms": 650.0,
+    "pause_hold_ms": 1200.0,
+    "radial_summon_hold_ms": 750.0,
+    "scroll_gain": 26.0,
+    "active_region": {
+      "x_min": 0.16,
+      "y_min": 0.22,
+      "x_max": 0.84,
+      "y_max": 0.86
+    },
+    "bindings": {
+      "desktop": {
+        "index_point": "cursor_move",
+        "pinch_click": "left_click",
+        "pinch_hold": "left_drag",
+        "two_finger_scroll": "scroll",
+        "dwell_select": "left_click",
+        "swipe_left": "window_prev",
+        "swipe_right": "window_next",
+        "thumbs_up": "confirm",
+        "swipe_up": "overview"
+      },
+      "3d_modelling": {
+        "pinch_hold": "transform_move",
+        "two_hand_spread": "scale_zoom",
+        "two_hand_roll": "rotate_roll",
+        "two_hand_pan": "viewport_pan",
+        "two_hand_orbit": "viewport_orbit",
+        "left_fist": "precision_modifier",
+        "left_pinky_up": "axis_lock_cycle",
+        "both_palms_pull": "explode_view",
+        "both_palms_push": "reset_view"
+      },
+      "presentation": {
+        "index_point": "laser_pointer",
+        "swipe_left": "prev_slide",
+        "swipe_right": "next_slide",
+        "pinch_click": "annotate_toggle",
+        "thumbs_up": "start_presentation"
+      },
+      "media": {
+        "two_finger_scroll": "volume",
+        "swipe_left": "seek_back",
+        "swipe_right": "seek_forward",
+        "pinch_click": "play_pause",
+        "thumbs_up": "mute_toggle"
+      }
+    }
+  },
+  "adapters": {
+    "active_mode": "desktop",
+    "blender_host": "127.0.0.1",
+    "blender_port": 9450,
+    "blender_protocol": "udp",
+    "modelling_transport": "auto"
+  },
+  "ui": {
+    "accent_preset": "cyan",
+    "overlay_enabled": true,
+    "overlay_mode": "full",
+    "overlay_opacity": 0.92,
+    "skeleton_mode": "light",
+    "preview_enabled": true,
+    "show_fps_hud": true,
+    "effects_tier": "auto",
+    "start_minimized": false,
+    "start_with_windows": false,
+    "auto_pause_idle_sec": 30.0,
+    "global_hotkey": "ctrl+alt+a"
+  },
+  "calibration": {
+    "profile_name": "default",
+    "hand_size_baseline": 0.18
+  }
+}
